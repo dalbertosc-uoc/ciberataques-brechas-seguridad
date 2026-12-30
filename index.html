@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciberataques y brechas de seguridad: la amenaza invisible del siglo XXI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="inicio">
+<header><div class="wrap top"><a class="brand" href="#inicio"><span>◉</span> Observatorio de privacidad</a>
+<nav><a href="#evolucion">Evolución</a><a href="#origen">Origen</a><a href="#impacto">Impacto</a><a href="#respuesta">Respuesta</a><a href="#exposicion">Exposición</a></nav></div></header>
+<main class="wrap">
+<p id="estado" role="status">Cargando las notificaciones…</p>
+<noscript>Activa JavaScript para explorar los gráficos.</noscript>
+<div class="hero">
+<article><small>Estado de Washington · 2016–2027*</small>
+<h1>Ciberataques y brechas de seguridad: <em>la amenaza invisible del siglo XXI</em></h1>
+<p>¿Qué sectores notifican más brechas? ¿Coinciden con los que registran más personas afectadas por incidente? Explora qué ocurrió y cuánto tardaron las organizaciones en detectarlo.</p>
+<a class="cta" href="#evolucion">Explorar los datos ↓</a></article>
+<figure><svg id="dots" viewBox="0 0 360 320" role="img" aria-label="Distribución de notificaciones por causa"></svg>
+<figcaption>Cada punto representa una notificación</figcaption><div id="leyenda"></div></figure>
+</div>
+<div class="stats" id="stats"></div>
+<p class="nota" id="periodo"></p>
+<section id="evolucion">
+<small>01 &nbsp; / &nbsp; Evolución</small>
+<h2>¿Cómo han evolucionado las notificaciones?</h2>
+<div class="controls"><label>Causa <select id="causa"><option value="">Todas las causas</option></select></label><span>Años estadísticos completos · 2016–2026</span></div>
+<div class="plot" id="linea"></div><p class="dato" id="tendencia" aria-live="polite"></p>
+<details><summary>Ver cifras por año</summary><div id="anual"></div></details>
+</section>
+<section id="origen"><small>02 &nbsp; / &nbsp; Origen</small>
+<h2>¿Qué hay detrás de una brecha?</h2>
+<p>Selecciona una causa para ver qué incluye. Cada barra indica el número de notificaciones.</p>
+<div class="split"><div><h3>Causas de las brechas</h3><div id="causas"></div></div>
+<div class="panel" aria-live="polite"><h3 id="detalle"></h3><div id="tipos"></div></div></div></section>
+<section id="impacto"><small>03 &nbsp; / &nbsp; Impacto</small>
+<h2>¿Más avisos significan más afectados por incidente?</h2>
+<p>Compara los seis sectores. Cambia la medida para ver cómo se reordena la clasificación.</p>
+<div class="controls"><label>Ordenar por <select id="metrica"><option value="">Número de notificaciones</option><option value="afectados">Mediana de afectados</option></select></label></div>
+<div id="sectores"></div><p class="dato" aria-live="polite" id="comparacion"></p>
+</section>
+<section id="respuesta"><small>04 &nbsp; / &nbsp; Respuesta</small>
+<h2>¿Quién detecta antes una brecha y quién la notifica antes?</h2>
+<p>La detección se mide desde el inicio hasta el descubrimiento. El plazo de notificación va desde el descubrimiento hasta la comunicación a la Fiscalía. Cada punto indica una mediana en días.</p>
+<div class="controls"><label>Ordenar por <select id="orden"><option value="dias_identificacion">Detección</option><option value="dias_notificacion">Notificación</option></select></label><span><b>● Detección</b> &nbsp; <strong>◆ Notificación</strong></span></div>
+<div id="tiempos"></div><p class="dato" id="contraste" aria-live="polite"></p></section>
+<section id="exposicion"><small>05 &nbsp; / &nbsp; Exposición</small>
+<h2>¿Más días de exposición implican más personas afectadas?</h2>
+<p>Cada punto representa un aviso con ambos datos disponibles. La exposición mide cuánto duró la brecha. Elige un sector y acerca una zona arrastrando sobre el gráfico.</p>
+<div class="controls"><label>Sector <select id="sector"><option value="">Todos los sectores</option></select></label><label>Escala de afectados <select id="escala"><option value="log">Logarítmica</option><option value="linear">Lineal</option></select></label>
+<button id="reset">Restablecer vista</button></div>
+<div class="plot alto" id="nube"></div><p class="nota" id="explica"></p><p class="dato" aria-live="polite" id="rho"></p>
+</section>
+<section id="cierre"><small>06 &nbsp; / &nbsp; Conclusiones</small>
+<h2>La frecuencia y el impacto cuentan historias distintas</h2>
+<p id="fin"></p><p>El registro permite comparar avisos, pero desconocemos cuántas organizaciones hay en cada sector. Con estos datos no podemos determinar cuál tiene más riesgo de sufrir una brecha.</p>
+<details><summary>Datos, decisiones visuales y limitaciones</summary>
+<p>La Fiscalía General del Estado de Washington recopila avisos de brechas que afectan a sus residentes. Una fila representa una notificación. Una misma persona podría aparecer en varios avisos. El año estadístico puede diferir del año de inicio del incidente.</p>
+<p>Las líneas muestran cambios anuales. Las barras ordenadas parten de cero para comparar cantidades. La posición de los puntos permite comparar plazos en la misma escala. Cada mediana usa los datos disponibles para su variable. Los dos plazos se calculan por separado y sus medianas no se suman.</p>
+<p>Los campos vacíos y las duraciones negativas se excluyen del cálculo correspondiente. Los ceros se conservan. Se usa la mediana porque los incidentes de gran alcance pueden elevar mucho la media. El desglose de ataques incluye solo avisos clasificados como ciberataques.</p>
+<p>La dispersión muestra valores individuales. La correlación de Spearman compara rangos y va de −1 a 1. Un valor cercano a cero indica poca asociación monótona, aunque pueden existir otros patrones. No demuestra causalidad.</p>
+<p>La web omite los nombres de las entidades y no identifica a las personas afectadas. No hay información de género para estudiar diferencias. Los cálculos se realizan localmente sobre una copia del CSV.</p>
+</details>
+<p class="links"><a href="https://data.wa.gov/d/sb4j-ca4h">Ficha de la fuente ↗</a> <a href="data/brechas.csv" download="brechas.csv" id="csv">Descargar CSV utilizado ↓</a></p>
+</section></main>
+<footer class="wrap"><span>David Albertos Clavero · Visualización de Datos · UOC</span><a href="#inicio">Volver arriba ↑</a></footer>
+<script src="assets/plotly.js"></script>
+<script src="script.js"></script>
+</body></html>
